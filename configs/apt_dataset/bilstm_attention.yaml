@@ -1,0 +1,33 @@
+# BiLSTM Attention Model Configuration for APT Dataset
+
+# Model Parameters
+input_size: 100 # Embedding dimension
+rnn_size: 128 # Hidden size for LSTM
+rnn_layers: 2 # Number of LSTM layers
+n_classes: 2 # Number of output classes
+dropout_rate: 0.5 # Dropout rate
+upsamping_num: 5 # Number of upsampling iterations
+
+# Training Parameters
+num_epochs: 20 # Number of training epochs
+batch_size: 32 # Batch size
+lr: 0.001 # Learning rate
+lr_decay: 0.8 # Learning rate decay factor
+grad_clip: 5.0 # Gradient clipping value
+
+# Data Parameters
+dataset_name: "apt" # Dataset name
+data_path: "./data" # Path to data directory
+
+# Loss Function (1 for ContrastiveLoss, 0 for CrossEntropyLoss)
+loss: 0 # Use CrossEntropyLoss (0) or ContrastiveLoss (1)
+
+# Checkpoint Parameters
+checkpoint: null # Path to checkpoint to load, null for training from scratch
+checkpoint_path: "./checkpoints" # Path to save checkpoints
+checkpoint_basename: "bilstm_attention_apt" # Checkpoint file name prefix
+
+# Logging Parameters
+tensorboard: true # Enable TensorBoard
+log_dir: "./logs" # TensorBoard log directory
+print_freq: 10 # Print frequency (every N batches)
